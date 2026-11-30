@@ -1,0 +1,16 @@
+{
+  "name": "donkey-kong-gba-web",
+  "version": "0.1.0",
+  "description": "Donkey Kong Country GBA game recreated as web version",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/main.ts",
+    "build": "bun build ./src/main.ts --outdir dist --target browser",
+    "start": "bun run dev",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "typescript": "latest",
+    "@types/bun": "latest"
+  }
+}
