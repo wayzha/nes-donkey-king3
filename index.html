@@ -1,96 +1,155 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Donkey Kong Country - Web Version</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Donkey Kong - GBA</title>
+  <meta name="description" content="Classic NES Series: Donkey Kong - GBA 网页版">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦍</text></svg>">
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Press Start 2P', monospace, sans-serif;
+      background: #0f0f1a;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
+      justify-content: center;
       min-height: 100vh;
-      padding: 20px;
+      color: #e0e0e0;
     }
 
-    .container {
+    .header {
       text-align: center;
+      padding: 12px 20px;
+      flex-shrink: 0;
     }
 
-    h1 {
-      color: white;
-      margin-bottom: 20px;
-      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    .header h1 {
+      font-size: 20px;
+      color: #f5c842;
+      text-shadow: 2px 2px 0px #c4830a, 0 0 20px rgba(245, 200, 66, 0.3);
+      letter-spacing: 2px;
     }
 
-    #gameCanvas {
-      display: block;
-      border: 4px solid #FFD700;
-      background: #87CEEB;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-      cursor: pointer;
-      image-rendering: pixelated;
-      image-rendering: -moz-crisp-edges;
-      image-rendering: crisp-edges;
+    .header .subtitle {
+      font-size: 9px;
+      color: #888;
+      margin-top: 6px;
+      letter-spacing: 1px;
     }
 
-    .controls {
-      color: white;
-      margin-top: 20px;
-      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    .game-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 960px;
+      padding: 0 16px;
+      min-height: 0;
     }
 
-    .controls h2 {
-      font-size: 18px;
-      margin-bottom: 10px;
+    #game {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      max-height: calc(100vh - 120px);
+      border: 3px solid #f5c842;
+      border-radius: 4px;
+      box-shadow:
+        0 0 15px rgba(245, 200, 66, 0.15),
+        inset 0 0 30px rgba(0, 0, 0, 0.5);
+      background: #000;
     }
 
-    .controls p {
-      font-size: 14px;
-      line-height: 1.6;
+    .footer {
+      text-align: center;
+      padding: 8px 20px;
+      flex-shrink: 0;
     }
 
-    .controls strong {
-      color: #FFD700;
+    .footer .controls {
+      font-size: 8px;
+      color: #666;
+      line-height: 1.8;
     }
 
-    .info {
-      color: white;
-      margin-top: 20px;
-      font-size: 12px;
-      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    .footer .controls span {
+      color: #f5c842;
+    }
+
+    @media (max-width: 600px) {
+      .header h1 {
+        font-size: 14px;
+      }
+      .header .subtitle {
+        font-size: 7px;
+      }
+      .footer .controls {
+        font-size: 7px;
+      }
+      #game {
+        max-height: calc(100vh - 100px);
+      }
+    }
+
+    @media (max-height: 500px) {
+      .header { padding: 4px 20px; }
+      .header h1 { font-size: 12px; }
+      .header .subtitle { display: none; }
+      .footer { padding: 4px 20px; }
+      #game {
+        max-height: calc(100vh - 60px);
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>🎮 Donkey Kong Country - Web Version</h1>
-    <canvas id="gameCanvas" width="800" height="600"></canvas>
-    
-    <div class="controls">
-      <h2>How to Play:</h2>
-      <p>
-        <strong>Arrow Keys / WASD</strong> - Move and Jump<br>
-        <strong>Space</strong> - Jump<br>
-        <strong>Collect bananas</strong> for points<br>
-        <strong>Avoid enemies</strong> or jump on them<br>
-        <strong>Reach the gold flag</strong> to complete level
-      </p>
-    </div>
+  <div class="header">
+    <h1>🦍 DONKEY KONG 🦍</h1>
+    <div class="subtitle">CLASSIC NES SERIES · GAME BOY ADVANCE</div>
+  </div>
 
-    <div class="info">
-      <p>Web Recreation of Donkey Kong Country GBA | Level 1 & 2 Available</p>
+  <div class="game-wrapper">
+    <div id="game"></div>
+  </div>
+
+  <div class="footer">
+    <div class="controls">
+      <span>方向键</span> 移动 · <span>Z</span> A键 · <span>X</span> B键 · <span>Enter</span> 开始 · <span>Shift</span> 选择
     </div>
   </div>
 
-  <script type="module" src="./main.ts"></script>
+  <script type="text/javascript">
+    EJS_player = '#game';
+    EJS_core = 'gba';
+    EJS_gameName = 'Donkey Kong';
+    EJS_gameUrl = './donkey-kong.gba';
+    EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+    EJS_color = '#f5c842';
+    EJS_startOnLoaded = false;
+    EJS_volume = 0.7;
+    EJS_language = 'zh-CN';
+    EJS_backgroundBlur = false;
+    EJS_backgroundColor = '#000';
+    EJS_defaultOptions = {
+      'shader': 'disabled',
+      'save-state-location': 'browser'
+    };
+  </script>
+  <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
 </body>
 </html>

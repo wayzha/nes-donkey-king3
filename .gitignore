@@ -4,8 +4,5 @@ dist/
 *.log
 .env
 .env.local
-*.lock
 bun.lock
 .omo
-temp/
-/tmp/
